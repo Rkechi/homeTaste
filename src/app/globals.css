@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ---- ChopList palette ---- */
+  --color-char: #1b120d;
+  --color-char-2: #241811;
+  --color-char-3: #2e2015;
+  --color-ember: #c6432b;
+  --color-ember-light: #e2673f;
+  --color-gold: #d4a24c;
+  --color-gold-soft: #e8c98a;
+  --color-cream: #f4e9d8;
+  --color-cream-2: #fbf6ee;
+  --color-leaf: #4b6b4a;
+  --color-leaf-light: #6d8f6b;
+  --color-ink: #241811;
+  --color-ink-soft: #6b5a4c;
+  --color-line: rgba(36, 24, 17, 0.12);
+  --color-line-dark: rgba(244, 233, 216, 0.16);
+
+  /* ---- fonts (wired to next/font variables in layout.tsx) ---- */
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+::selection {
+  background: var(--color-ember);
+  color: var(--color-cream-2);
+}
+
+/* ---- keyframes used across components ---- */
+@keyframes riseIn {
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1) translate(0, 0);
+  }
+  to {
+    transform: scale(1.12) translate(-1.5%, -1%);
+  }
+}
+@keyframes pulseDot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(198, 67, 43, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(198, 67, 43, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(198, 67, 43, 0);
+  }
+}
+
+.animate-rise-in {
+  animation: riseIn 0.9s cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+}
+.animate-fade-up {
+  animation: fadeUp 0.9s cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+}
+.animate-kenburns {
+  animation: kenburns 16s ease-in-out infinite alternate;
+}
+.animate-pulse-dot {
+  animation: pulseDot 2s infinite;
+}
+
+/* hide scrollbar on the category rail without hiding scroll functionality */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+select.zone-select {
+  appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%23241811" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
